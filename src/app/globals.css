@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import pixel fonts */
+@import url('https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap');
+
+:root {
+  --color-paper: #FDF6E3;
+  --color-grass: #5D8F4E;
+  --color-wood: #8B4513;
+  --color-dark: #2C3E50;
+  --color-alert: #E74C3C;
+  --color-road: #696969;
+  --color-water: #5DADE2;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+  font-family: 'DotGothic16', monospace;
+  background-color: var(--color-paper);
+  color: var(--color-dark);
+}
+
+body {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Pixel art image rendering */
+img {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Pixel button style */
+@layer components {
+  .pixel-btn {
+    @apply font-pixel text-sm px-4 py-3 border-4 border-wood bg-wood
+           text-paper shadow-[4px_4px_0px_0px_rgba(0,0,0,0.3)]
+           hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,0.3)]
+           active:shadow-none active:translate-x-[2px] active:translate-y-[2px]
+           transition-all duration-75;
+  }
+
+  .pixel-btn-primary {
+    @apply pixel-btn border-grass bg-grass;
+  }
+
+  .pixel-btn-secondary {
+    @apply pixel-btn;
+  }
+
+  .pixel-input {
+    @apply font-dot border-4 border-wood bg-paper px-3 py-2
+           text-dark focus:outline-none focus:border-grass;
+  }
+
+  .pixel-card {
+    @apply border-4 border-wood bg-paper shadow-[4px_4px_0px_0px_rgba(0,0,0,0.3)];
+  }
+
+  .pixel-modal {
+    @apply pixel-card p-6 max-w-2xl w-full mx-4;
+  }
+
+  .pixel-dialog {
+    @apply pixel-card p-4 bg-dark/95 text-paper;
+  }
+
+  /* Scrollbar styling */
+  .pixel-scroll::-webkit-scrollbar {
+    width: 12px;
+  }
+
+  .pixel-scroll::-webkit-scrollbar-track {
+    background: var(--color-paper);
+    border: 2px solid var(--color-wood);
+  }
+
+  .pixel-scroll::-webkit-scrollbar-thumb {
+    background: var(--color-wood);
+    border: 2px solid var(--color-paper);
+  }
+
+  .pixel-scroll::-webkit-scrollbar-thumb:hover {
+    background: var(--color-grass);
+  }
+}
+
+/* Animations */
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid var(--color-wood);
+  animation: typewriter 2s steps(40) 1s 1 normal both, blink 0.75s step-end infinite;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float {
+  animation: float 3s ease-in-out infinite;
+}

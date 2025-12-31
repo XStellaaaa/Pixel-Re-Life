@@ -1,0 +1,3 @@
+# Pixel Re-Life - Map Generation Requirements
+
+requests>=2.31.0
